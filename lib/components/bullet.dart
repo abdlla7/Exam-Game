@@ -4,7 +4,7 @@ import 'package:study/mygame.dart';
 import 'enemy.dart';
 import 'slime.dart';
 
-class Bullet extends SpriteComponent with HasGameRef<MyGame> {
+class Bullet extends SpriteComponent with HasGameReference<MyGame> {
   final SpriteComponent target;
   final Vector2 start;
   final double speed = 300.0;
@@ -14,7 +14,7 @@ class Bullet extends SpriteComponent with HasGameRef<MyGame> {
 
   @override
   Future<void> onLoad() async {
-    sprite = await gameRef.loadSprite('bullet.png');
+    sprite = await game.loadSprite('bullet.png');
     position = start.clone();
   }
 

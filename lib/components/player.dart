@@ -9,7 +9,7 @@ import 'enemy.dart';
 import 'slime.dart';
 
 class Player extends SpriteComponent
-    with HasGameRef<MyGame>, CollisionCallbacks {
+    with HasGameReference<MyGame>, CollisionCallbacks {
   int ammo = 30;
   int health = 100;
   bool isDead = false;
@@ -27,13 +27,13 @@ class Player extends SpriteComponent
   Future<void> onLoad() async {
     debugPrint("[Player] onLoad started.");
     try {
-      sprite = await gameRef.loadSprite('player.png');
+      sprite = await game.loadSprite('player.png');
       debugPrint("[Player] Player sprite loaded successfully.");
     } catch (e) {
       debugPrint("[Player] Error loading player sprite: $e");
       // Optionally, load a placeholder sprite or handle the error visually
     }
-    position = gameRef.size / 2;
+    position = game.size / 2;
     add(CircleHitbox());
     debugPrint(
       "[Player] Player hitbox added and position set to $position. onLoad finished.",
@@ -89,11 +89,12 @@ class Player extends SpriteComponent
   }
 
   void die() {
-    if (isDead || gameRef.isNavigatingToGameOver)
-      return; // Check gameRef flag too
+    if (isDead || game.isNavigatingToGameOver) {
+      return; // Check game flag too
+    }
 
     isDead = true;
-    gameRef.isNavigatingToGameOver = true; // Set game-level flag
+    game.isNavigatingToGameOver = true; // Set game-level flag
     debugPrint(
       "[Player] Player died. Attempting to navigate to GameOverScreen (Lose).",
     );
@@ -110,8 +111,8 @@ class Player extends SpriteComponent
         debugPrint("[Player] Error removing player from parent: $e");
       }
 
-      if (gameRef.buildContext.mounted) {
-        Navigator.of(gameRef.buildContext)
+      if (game.buildContext.mounted) {
+        Navigator.of(game.buildContext)
             .pushReplacement(
               MaterialPageRoute(
                 builder: (_) => const GameOverScreen(didWin: false),
@@ -121,7 +122,7 @@ class Player extends SpriteComponent
               debugPrint(
                 "[Player] Navigation to GameOver (Lose) complete. Pausing game.",
               );
-              gameRef.pauseEngine(); // Pause engine after navigation
+              game.pauseEngine(); // Pause engine after navigation
               // Game-level cleanup (like removing other entities) should ideally be handled in MyGame
               // if further cleanup is needed post player death navigation.
             })
@@ -129,13 +130,13 @@ class Player extends SpriteComponent
               debugPrint(
                 "[Player] Error during navigation to GameOver (Lose): $e",
               );
-              gameRef.isNavigatingToGameOver = false; // Reset flag on error
+              game.isNavigatingToGameOver = false; // Reset flag on error
             });
       } else {
         debugPrint(
-          "[Player] Died: gameRef.buildContext not mounted, cannot navigate.",
+          "[Player] Died: game.buildContext not mounted, cannot navigate.",
         );
-        gameRef.isNavigatingToGameOver = false; // Reset flag
+        game.isNavigatingToGameOver = false; // Reset flag
       }
     });
   }

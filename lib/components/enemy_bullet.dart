@@ -4,7 +4,7 @@ import 'package:study/mygame.dart';
 import 'player.dart';
 
 class EnemyBullet extends SpriteComponent
-    with HasGameRef<MyGame>, CollisionCallbacks {
+    with HasGameReference<MyGame>, CollisionCallbacks {
   final Vector2 direction;
   final double speed = 250.0;
 
@@ -13,7 +13,7 @@ class EnemyBullet extends SpriteComponent
 
   @override
   Future<void> onLoad() async {
-    sprite = await gameRef.loadSprite('bullet.png');
+    sprite = await game.loadSprite('bullet.png');
     add(CircleHitbox()); // ✅ لتفعيل التصادم
   }
 
@@ -24,9 +24,9 @@ class EnemyBullet extends SpriteComponent
 
     // ✅ إزالة الطلقة إذا خرجت من الشاشة
     if (position.x < 0 ||
-        position.x > gameRef.size.x ||
+        position.x > game.size.x ||
         position.y < 0 ||
-        position.y > gameRef.size.y) {
+        position.y > game.size.y) {
       removeFromParent();
     }
   }

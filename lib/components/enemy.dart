@@ -4,7 +4,7 @@ import 'package:study/mygame.dart';
 import 'enemy_bullet.dart';
 
 class Enemy extends SpriteAnimationComponent
-    with HasGameRef<MyGame>, CollisionCallbacks {
+    with HasGameReference<MyGame>, CollisionCallbacks {
   final double speed = 80.0;
   bool isDying = false;
   bool isShooting = false;
@@ -21,22 +21,22 @@ class Enemy extends SpriteAnimationComponent
   @override
   Future<void> onLoad() async {
     walkAnimation = SpriteAnimation.spriteList([
-      await gameRef.loadSprite('enemy_1.png'),
-      await gameRef.loadSprite('enemy_2.png'),
-      await gameRef.loadSprite('enemy_3.png'),
+      await game.loadSprite('enemy_1.png'),
+      await game.loadSprite('enemy_2.png'),
+      await game.loadSprite('enemy_3.png'),
     ], stepTime: 0.15);
 
     shootAnimation = SpriteAnimation.spriteList(
       [
-        await gameRef.loadSprite('enemy_shoot_1.png'),
-        await gameRef.loadSprite('enemy_shoot_2.png'),
-        await gameRef.loadSprite('enemy_shoot_3.png'),
+        await game.loadSprite('enemy_shoot_1.png'),
+        await game.loadSprite('enemy_shoot_2.png'),
+        await game.loadSprite('enemy_shoot_3.png'),
       ],
       stepTime: 0.1,
       loop: false,
     );
 
-    whiteSprite = await gameRef.loadSprite('enemy_white.png');
+    whiteSprite = await game.loadSprite('enemy_white.png');
     animation = walkAnimation;
 
     add(CircleHitbox()); // ✅ لإضافة التصادم
@@ -46,7 +46,7 @@ class Enemy extends SpriteAnimationComponent
   void update(double dt) {
     super.update(dt);
 
-    final player = gameRef.player;
+    final player = game.player;
     if (player == null || !player.isMounted || player.isDead) return;
 
     if (isDying) {
@@ -76,7 +76,7 @@ class Enemy extends SpriteAnimationComponent
 
         final bullet = EnemyBullet(direction: direction)
           ..position = position.clone();
-        gameRef.add(bullet);
+        game.add(bullet);
       }
     } else if (!isShooting) {
       position += direction * speed * dt;

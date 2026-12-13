@@ -12,20 +12,15 @@ class MainGameScreen extends StatefulWidget {
 
 class _MainGameScreenState extends State<MainGameScreen> {
   late final MyGame myGame = _initializeGame();
-  bool _isPlayerReady = false;
   bool isFirst = true;
 
   MyGame _initializeGame() {
     debugPrint("[MainGameScreen] Initializing MyGame instance.");
     final game = MyGame();
     game.onLoadComplete = () {
-      debugPrint(
-        "[MainGameScreen] myGame.onLoadComplete called. Setting _isPlayerReady to true.",
-      );
+      debugPrint("[MainGameScreen] myGame.onLoadComplete called.");
       if (mounted) {
-        setState(() {
-          _isPlayerReady = true;
-        });
+        setState(() {});
       }
     };
     return game;

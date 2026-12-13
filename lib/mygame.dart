@@ -75,10 +75,10 @@ class MyGame extends FlameGame with HasCollisionDetection {
   }
 
   @override
-  void onGameResize(Vector2 canvasSize) {
-    super.onGameResize(canvasSize);
-    camera.viewport = FixedResolutionViewport(resolution: canvasSize);
-    background?.size = canvasSize;
+  void onGameResize(Vector2 size) {
+    super.onGameResize(size);
+    camera.viewport = FixedResolutionViewport(resolution: size);
+    background?.size = size;
   }
 
   @override
@@ -139,7 +139,6 @@ class MyGame extends FlameGame with HasCollisionDetection {
 
   bool isNavigatingToGameOver = false;
 
-  @override
   void reset() async {
     debugPrint("[MyGame] Resetting game.");
     isNavigatingToGameOver = false;

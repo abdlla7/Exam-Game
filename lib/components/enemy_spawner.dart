@@ -1,7 +1,7 @@
 import 'package:flame/components.dart';
 import '../mygame.dart';
 
-class EnemySpawner extends Component with HasGameRef<MyGame> {
+class EnemySpawner extends Component with HasGameReference<MyGame> {
   final Vector2 spawnPosition;
   final double spawnInterval;
   final PositionComponent Function() createEnemy;
@@ -19,7 +19,7 @@ class EnemySpawner extends Component with HasGameRef<MyGame> {
     super.update(dt);
 
     // ✅ إيقاف التوليد إذا وصلنا للعدد المطلوب
-    if (gameRef.enemiesSpawned >= gameRef.totalEnemiesToSpawn) return;
+    if (game.enemiesSpawned >= game.totalEnemiesToSpawn) return;
 
     _timer += dt;
 
@@ -32,8 +32,8 @@ class EnemySpawner extends Component with HasGameRef<MyGame> {
   void _spawnEnemy() {
     final enemy = createEnemy();
     enemy.position = spawnPosition.clone();
-    gameRef.add(enemy);
+    game.add(enemy);
 
-    gameRef.enemiesSpawned++; // ✅ تتبع عدد الأعداء
+    game.enemiesSpawned++; // ✅ تتبع عدد الأعداء
   }
 }
