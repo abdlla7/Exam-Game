@@ -78,7 +78,7 @@ class _QuestionAreaState extends State<QuestionArea> {
 
       // ✅ تحديث شريط الذخيرة
       if (widget.player != null) {
-        widget.player!.gameRef.ammoNotifier.value = widget.player!.ammo;
+        widget.player!.game.ammoNotifier.value = widget.player!.ammo;
       }
 
       FlameAudio.play('correct.mp3', volume: 1.0);
